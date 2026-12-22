@@ -1,0 +1,17 @@
+[package]
+name = "cpucheck"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.89"
+description = "Explains Illegal instruction crashes: which CPU features does a binary need?"
+license = "MIT"
+authors = ["Ata Berk Öztürk"]
+
+[dependencies]
+iced-x86 = "1.21"
+object = { version = "0.41", default-features = false, features = ["read", "std"] }
+serde_json = "1"
+
+# Only the tests create ELF files.
+[dev-dependencies]
+object = { version = "0.41", default-features = false, features = ["write"] }
